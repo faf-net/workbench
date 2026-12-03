@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench — shadcn-Theme</title>
+<!-- Nur css/workbench-shadcn.css, kein npm. Die Klassen unten bauen nach, was die shadcn-Komponenten
+     Button, Card, Input, Label und Sonner aus denselben Variablen machen. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../css/workbench-shadcn.css">
+<style>
+  body { margin: 0; background: var(--background); color: var(--foreground); font: 400 15px/24px var(--font-sans); }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 48px; display: grid; gap: 24px; }
+  h1 { margin: 0; font: 400 40px/48px var(--font-serif); color: var(--foreground); }
+  h2 { margin: 0; font: 700 19px/24px var(--font-sans); }
+  p { margin: 0; }
+  .leise { color: var(--muted-foreground); }
+  .reihe { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 12px;
+         border: 1px solid transparent; border-radius: var(--radius-md); font: 700 15px/16px var(--font-sans); cursor: pointer; }
+  .btn:focus-visible, .input:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .btn-primary { background: var(--primary); color: var(--primary-foreground); }
+  .btn-secondary { background: var(--secondary); color: var(--secondary-foreground); border-color: var(--input); }
+  .btn-ghost { background: transparent; color: var(--foreground); }
+  .btn-ghost:hover { background: var(--accent); color: var(--accent-foreground); }
+  .btn-destructive { background: var(--destructive); color: var(--destructive-foreground); }
+
+  .card { background: var(--card); color: var(--card-foreground); border: 1px solid var(--border); border-radius: var(--radius);
+          padding: 16px; display: grid; gap: 12px; }
+  .card-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .zahl { font: 600 34px/40px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--foreground); }
+  .etikett { font: 600 11px/16px var(--font-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted-foreground); }
+
+  .feld { display: grid; gap: 4px; max-width: 360px; }
+  .input { min-height: 32px; padding: 4px 8px; background: var(--background); color: var(--foreground); border: 1px solid var(--input);
+           border-radius: var(--radius-md); font: 400 15px/24px var(--font-sans); }
+  .input::placeholder { color: var(--muted-foreground); }
+  .feld--fehler .input { border-color: var(--destructive); }
+  .feld--fehler .hilfe { color: var(--destructive); }
+  .hilfe { font: 400 13px/20px var(--font-sans); color: var(--muted-foreground); }
+
+  .toast { display: flex; gap: 12px; align-items: center; max-width: 480px; padding: 12px 16px; background: var(--popover);
+           color: var(--popover-foreground); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--schatten-schwebend); }
+  .toast p { flex: 1; }
+  .themen { display: flex; gap: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>shadcn-Theme</h1>
+  <p class="leise">Knopf, Karte, Feld und Meldung aus <code>css/workbench-shadcn.css</code>. Dunkel ist Standard.</p>
+  <div class="themen" role="group" aria-label="Thema">
+    <button class="btn btn-secondary" onclick="document.documentElement.dataset.theme='dark'">Dunkel</button>
+    <button class="btn btn-secondary" onclick="document.documentElement.dataset.theme='light'">Hell</button>
+    <button class="btn btn-ghost" onclick="delete document.documentElement.dataset.theme">System</button>
+  </div>
+
+  <section class="reihe" aria-label="Knöpfe">
+    <button class="btn btn-primary">Sicherung starten</button>
+    <button class="btn btn-secondary">Protokoll öffnen</button>
+    <button class="btn btn-ghost">Abbrechen</button>
+    <button class="btn btn-destructive">Sicherung löschen</button>
+  </section>
+
+  <section class="card" aria-label="Karte">
+    <div class="card-kopf"><h2>nas-01</h2><span class="etikett">gemessen</span></div>
+    <div class="zahl">1.740 GB</div>
+    <p class="leise">Belegt auf volume1, Stand der letzten Messung.</p>
+  </section>
+
+  <label class="feld">
+    <span class="etikett">Aufbewahrung in Tagen</span>
+    <input class="input" value="30" inputmode="numeric">
+    <span class="hilfe">Ältere Sicherungen werden gelöscht.</span>
+  </label>
+  <label class="feld feld--fehler">
+    <span class="etikett">Ziel</span>
+    <input class="input" placeholder="z. B. server-02" aria-invalid="true">
+    <span class="hilfe">Ein Ziel angeben, zum Beispiel server-02.</span>
+  </label>
+
+  <div class="toast" role="status">
+    <p>Sicherung gestartet. Fertig in etwa 12 Minuten (geschätzt).</p>
+    <button class="btn btn-ghost" aria-label="Meldung schließen">Schließen</button>
+  </div>
+</main>
+</body>
+</html>

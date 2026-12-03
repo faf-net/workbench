@@ -23,6 +23,8 @@ pwsh -File Install-Workbench.ps1   # Windows
 
 The diagram profile belongs to the plugin [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery, which is not part of this repository.
 
+For React apps the design skill names the foundation instead of leaving the choice to the model: shadcn/ui on Radix with the Workbench theme [`css/workbench-shadcn.css`](css/workbench-shadcn.css). Radix brings keyboard, focus and ARIA, Workbench the colours. [`diagram-design/scripts/verify-profile.py`](diagram-design/scripts/verify-profile.py) checks whether a generated diagram or page actually follows the profile.
+
 ## The three rules
 
 1. **The ground is warm.** `#1a1918`, never a neutral `#1e1e1e`.
@@ -73,14 +75,21 @@ install.sh · Install-Workbench.ps1    set up design skill, text graphics and di
 workbench-design/SKILL.md             the design as a skill for Claude Code
 tokens/tokens.json                    all tokens, dark and light (the source)
 css/workbench.css                     CSS custom properties, generated from the tokens
+css/workbench-shadcn.css              the tokens as shadcn/ui variables for React apps, generated
 components/workbench-components.css   components: banner, text marker, status pill,
                                       host card, bar, measurement table, chart, menu,
                                       button, input, switch, tabs, toast, empty state
 components/README.md                  guide for each component (German)
+components/wb-zahl/                   number with a soft transition for permanent screens
+                                      (supplement, not part of 1.0)
 examples/bausteine.html               every component on one page, dark and light
-diagram-design/                       profile and installers for the diagram-design plugin
+examples/shadcn-theme.html            button, card, input and toast from the shadcn theme, no npm
+examples/wb-zahl.html                 changing numbers, live
+diagram-design/                       profile, installers and the profile checker for the
+                                      diagram-design plugin
 textgrafik/                           text graphics after Third Bloc: module, skill, example
-docs/                                 basics, office, Obsidian, terminal, Claude Code (German)
+docs/                                 basics, office, Obsidian, terminal, Claude Code,
+                                      shadcn/ui (German)
 assets/                               "wb" monogram, lockup with wordmark, favicon,
                                       app icons 180/192/512 (rules in assets/README.md)
 obsidian/                             Obsidian theme "Workbench" (GPL-3.0, see below)
@@ -231,7 +240,7 @@ More detail (German): [`docs/claude-code.md`](docs/claude-code.md).
 
 ## Diagrams
 
-I draw architecture sketches, flows, sequences, timelines and about 40 other diagram types with the Claude Code plugin [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery (MIT). It writes one self-contained HTML file with inline SVG and takes its colours and fonts from a swappable profile. [`diagram-design/workbench.md`](diagram-design/workbench.md) is that profile for Workbench, and I use it on every machine that runs Claude Code.
+I draw architecture sketches, flows, sequences, timelines, exploded views, floor plans and about 45 other diagram types with the Claude Code plugin [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery (MIT). It writes one self-contained HTML file with inline SVG and takes its colours and fonts from a swappable profile. [`diagram-design/workbench.md`](diagram-design/workbench.md) is that profile for Workbench, and I use it on every machine that runs Claude Code.
 
 **Install:**
 
@@ -240,9 +249,13 @@ bash diagram-design/install.sh                          # Linux, macOS, Git Bash
 pwsh -File diagram-design/Install-DiagramDesign.ps1     # Windows
 ```
 
-The scripts install the plugin, keep the shipped style guide as `~/.diagram-design/profiles/default.md` and make `workbench` the active profile. Then run `/reload-plugins` in Claude Code. Run the script again after every plugin update, because an update replaces the bundled style guide.
+The scripts install the plugin, keep the shipped style guide as `~/.diagram-design/profiles/default.md` and make `workbench` the active profile in every plugin version in the cache. They also put the profile checker in `~/.diagram-design/scripts/`. Then run `/reload-plugins` in Claude Code. Run the script again after every plugin update, because an update replaces the bundled style guide.
 
 The profile maps the plugin's roles onto Workbench: paper is `grund`, ink is `schrift`, the one accent is amber, links are steel, and extra series are steel · petrol · gold. Titles use Instrument Serif, names Atkinson Hyperlegible Next, labels JetBrains Mono. The plugin's checklist bans JetBrains Mono because generic diagrams use it for everything. Here it only sets technical labels, which is where the plugin wants a monospace face anyway. Dark is the main theme, print uses the light values.
+
+Exploded views and floor plans shade each solid with the three Workbench surfaces, opaque and without shadows; only the part in focus is amber. Motion runs on one house tempo of 400 ms with a soft stop and no overshoot, amber marks only what moves, and the still frame carries the whole message.
+
+**Check:** `python3 diagram-design/scripts/verify-profile.py diagram.html` fails on any colour outside the profile, on Geist, on more than two amber focus units, on rectangles and lines off the 4 px grid, on shadows, on status colours without a word and on emoji. `--modus seite` checks web pages against the tokens. With Chrome installed it also takes screenshots at 390 and 1280 px, light and dark.
 
 More detail (German): [`diagram-design/README.md`](diagram-design/README.md).
 

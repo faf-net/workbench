@@ -18,6 +18,9 @@ Installed as a skill, these files sit next to this one. In the repository `faf-n
 | `workbench-components.css` (`components/workbench-components.css`) | component classes `.wb-*` |
 | `components.md` (`components/README.md`) | guide for each component with markup (German) |
 | `grundlagen.md` (`docs/grundlagen.md`) | the full rules (German) |
+| `workbench-shadcn.css` (`css/workbench-shadcn.css`) | the tokens as shadcn/ui variables for React apps, generated from the tokens |
+| `shadcn.md` (`docs/shadcn.md`) | setup and mapping for shadcn/ui (German) |
+| `wb-zahl/` (`components/wb-zahl/`) | number component with a soft transition for permanent screens (supplement, not part of 1.0) |
 
 **Read `tokens.json` before you write a value. Never take a hex value from memory**, not even from the short table below; it is there to orient you.
 
@@ -79,6 +82,18 @@ Load both stylesheets, then use the classes. Markup for every component is in `c
 Available: banner `.wb-band`, text marker `.wb-mark`, status pill `.wb-status`, host card `.wb-host`, segmented bar `.wb-balken`, measurement table `.wb-mess` with origin tags `.wb-herkunft`, chart `.wb-diagramm`, button `.wb-knopf`, input `.wb-feld`, switch `.wb-schalter`, tabs `.wb-reiter`, toast `.wb-meldung`, empty state `.wb-leer`, floating element `.wb-schwebend`.
 
 For a page that must work as a single file, copy the custom properties and the classes you use inline instead of linking.
+
+## React apps: shadcn/ui on Radix
+
+Workbench is optics only. For a React interface, do not build components from scratch and do not pick a library on your own:
+
+- **Use shadcn/ui on Radix as the foundation** and load the Workbench theme `workbench-shadcn.css` (`css/workbench-shadcn.css`): replace the `:root`, `.dark` and `@theme inline` blocks of the project's global CSS with it. Mapping and setup: `shadcn.md` (`docs/shadcn.md`, German).
+- **Behaviour comes from Radix**: keyboard, focus handling, ARIA. Do not reimplement it.
+- Take the shadcn component first (button, input, select, dialog, menu, tabs, table) and colour it only through the variables. Your own component only for what shadcn does not have.
+- Specialists such as Sonner (toasts) and cmdk (command palette) are fine, but only with the Workbench variables, never with their own colours.
+- **Excluded:** glow, beam, sparkle, gradient-border and similar effects from collections such as Aceternity UI and Magic UI. They contradict "an instrument panel, not a neon sign". Also excluded: tools and skills that choose colours per theme or generate palettes. The colours are in `tokens.json`.
+- shadcn's `accent` is a hover surface (`marker-bernstein`), not the brand accent; `primary` is amber and appears at most once per area.
+- Numbers that change on a permanent screen: the component `wb-zahl` (`components/wb-zahl/`).
 
 ## Charts and diagrams
 

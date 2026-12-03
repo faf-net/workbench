@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench — Zahl</title>
+<link rel="stylesheet" href="../css/workbench.css">
+<link rel="stylesheet" href="../components/wb-zahl/wb-zahl.css">
+<script src="../components/wb-zahl/wb-zahl.js" defer></script>
+<style>
+  body { max-width: 960px; margin: 0 auto; padding: 32px 16px; }
+  h1 { margin: 0 0 8px; color: var(--fett); font: 400 40px/48px var(--font-serif); }
+  p { margin: 0 0 24px; color: var(--gedaempft); font: 400 15px/24px var(--font-sans); }
+  .kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .kachel { display: grid; gap: 8px; padding: 16px; background: var(--panel); border: 1px solid var(--linie); border-radius: var(--ecke-karte); }
+  .etikett { font: 600 11px/14px var(--font-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--gedaempft); }
+  .herkunft { font: 400 13px/20px var(--font-sans); color: var(--gedaempft); }
+  .zeile { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 0; border-bottom: 1px solid var(--linie); color: var(--schrift); font: 400 15px/24px var(--font-sans); }
+  .leiste { display: flex; gap: 8px; margin-bottom: 24px; }
+  .leiste button { font: 600 12px var(--font-mono); background: var(--panel); color: var(--schrift); border: 1px solid var(--rand-bedien); border-radius: var(--ecke-marker); padding: 6px 10px; cursor: pointer; }
+  .leiste button:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<h1>Zahl</h1>
+<p>Die Werte ändern sich alle zwei Sekunden. Sie wechseln weich in 400 ms, ohne dass sich etwas verschiebt. Bei reduzierter Bewegung springen sie.</p>
+<div class="leiste">
+  <button onclick="document.documentElement.dataset.theme='dark'">Dunkel</button>
+  <button onclick="document.documentElement.dataset.theme='light'">Hell</button>
+  <button onclick="delete document.documentElement.dataset.theme">System</button>
+</div>
+
+<div class="kacheln">
+  <div class="kachel">
+    <span class="etikett">nas-01 · belegt</span>
+    <span class="wb-zahl wb-zahl--gross" role="img" data-name="nas-01 belegt" data-wert="1740" data-stellen="0" data-einheit="GB" data-gut="tief" style="--wb-zahl-breite: 5ch"><span class="wb-zahl__wert">1.740</span><span class="wb-zahl__einheit">GB</span><span class="wb-zahl__trend" aria-hidden="true"></span></span>
+    <span class="herkunft">gemessen</span>
+  </div>
+  <div class="kachel">
+    <span class="etikett">Kanal 6 · Auslastung</span>
+    <span class="wb-zahl wb-zahl--gross" role="img" data-name="Kanal 6 Auslastung" data-wert="87.5" data-stellen="1" data-einheit="%" data-gut="tief" style="--wb-zahl-breite: 4ch"><span class="wb-zahl__wert">87,5</span><span class="wb-zahl__einheit">%</span><span class="wb-zahl__trend" aria-hidden="true"></span></span>
+    <span class="herkunft">gemessen</span>
+  </div>
+  <div class="kachel">
+    <span class="etikett">Sicherung · Rest</span>
+    <span class="wb-zahl wb-zahl--gross" role="img" data-name="Sicherung Restzeit" data-wert="12" data-stellen="0" data-einheit="min" style="--wb-zahl-breite: 3ch"><span class="wb-zahl__wert">12</span><span class="wb-zahl__einheit">min</span><span class="wb-zahl__trend" aria-hidden="true"></span></span>
+    <span class="herkunft">geschätzt</span>
+  </div>
+</div>
+
+<div style="margin-top: 24px">
+  <div class="zeile"><span>Durchsatz server-02</span><span class="wb-zahl" role="img" data-name="Durchsatz server-02" data-wert="4.5" data-stellen="1" data-einheit="MB/s" data-gut="hoch" style="--wb-zahl-breite: 5ch"><span class="wb-zahl__wert">4,5</span><span class="wb-zahl__einheit">MB/s</span><span class="wb-zahl__trend" aria-hidden="true"></span></span></div>
+  <div class="zeile"><span>Antwortzeit cloud-01</span><span class="wb-zahl" role="img" data-name="Antwortzeit cloud-01" data-wert="38" data-stellen="0" data-einheit="ms" data-gut="tief" style="--wb-zahl-breite: 5ch"><span class="wb-zahl__wert">38</span><span class="wb-zahl__einheit">ms</span><span class="wb-zahl__trend" aria-hidden="true"></span></span></div>
+</div>
+
+<script>
+  // Vorführung: neue Werte nach festem Muster, damit jeder Lauf gleich aussieht
+  const MUSTER = [[1752, 86.1, 11, 5.2, 41], [1749, 88.4, 10, 3.9, 35], [1761, 88.4, 8, 6.4, 36], [1740, 87.5, 12, 4.5, 38]];
+  let i = 0;
+  setInterval(() => {
+    const zeile = MUSTER[i++ % MUSTER.length];
+    document.querySelectorAll(".wb-zahl").forEach((el, n) => wbZahl.setze(el, zeile[n]));
+  }, 2000);
+</script>
+</body>
+</html>

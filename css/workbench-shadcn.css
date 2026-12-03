@@ -1,0 +1,181 @@
+/* Workbench für shadcn/ui — generiert aus tokens/tokens.json mit shadcn_bauen.py. Nicht von Hand ändern.
+   Themen: dunkel ist Standard; hell über prefers-color-scheme, data-theme="light" oder die Klasse .light.
+   Dunkel erzwingen: data-theme="dark" oder die Klasse .dark (next-themes mit attribute="class" oder "data-theme").
+   Zuordnung und Begründung: docs/shadcn.md. MIT-Lizenz wie das Repository. */
+
+:root,
+:root[data-theme="dark"],
+:root.dark {
+  color-scheme: dark;
+  --radius: 6px;
+  --radius-sm: 3px;
+  --radius-md: 3px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --font-sans: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrainsMono Nerd Font", ui-monospace, Consolas, monospace;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --background: #1a1918;
+  --foreground: #e9e3d8;
+  --card: #232120;
+  --card-foreground: #e9e3d8;
+  --popover: #232120;
+  --popover-foreground: #e9e3d8;
+  --primary: #cc9166;
+  --primary-foreground: #1a1918;
+  --secondary: #2b2827;
+  --secondary-foreground: #e9e3d8;
+  --muted: #2b2827;
+  --muted-foreground: #a49c90;
+  --accent: #47372c;
+  --accent-foreground: #f5f1eb;
+  --destructive: #c07f73;
+  --destructive-foreground: #1a1918;
+  --border: #3a3634;
+  --input: #787269;
+  --ring: #7d97ab;
+  --chart-1: #cc9166;
+  --chart-2: #7d97ab;
+  --chart-3: #7fa79f;
+  --chart-4: #c7a854;
+  --chart-5: #a49c90;
+  --sidebar: #151413;
+  --sidebar-foreground: #e9e3d8;
+  --sidebar-primary: #cc9166;
+  --sidebar-primary-foreground: #1a1918;
+  --sidebar-accent: #2b2827;
+  --sidebar-accent-foreground: #f5f1eb;
+  --sidebar-border: #3a3634;
+  --sidebar-ring: #7d97ab;
+  --schatten-schwebend: 0 6px 18px #00000059;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]):not(.dark) {
+    color-scheme: light;
+    --background: #efeae1;
+    --foreground: #2a2724;
+    --card: #f7f3ec;
+    --card-foreground: #2a2724;
+    --popover: #f7f3ec;
+    --popover-foreground: #2a2724;
+    --primary: #975b34;
+    --primary-foreground: #f7f3ec;
+    --secondary: #ece6db;
+    --secondary-foreground: #2a2724;
+    --muted: #ece6db;
+    --muted-foreground: #6a6258;
+    --accent: #d9c6b6;
+    --accent-foreground: #171512;
+    --destructive: #9c4d40;
+    --destructive-foreground: #f7f3ec;
+    --border: #d3cabb;
+    --input: #817a6f;
+    --ring: #456579;
+    --chart-1: #975b34;
+    --chart-2: #456579;
+    --chart-3: #4e716a;
+    --chart-4: #7e6820;
+    --chart-5: #6a6258;
+    --sidebar: #ece6db;
+    --sidebar-foreground: #2a2724;
+    --sidebar-primary: #975b34;
+    --sidebar-primary-foreground: #f7f3ec;
+    --sidebar-accent: #e2dbcf;
+    --sidebar-accent-foreground: #171512;
+    --sidebar-border: #d3cabb;
+    --sidebar-ring: #456579;
+    --schatten-schwebend: 0 6px 18px #2a272426;
+  }
+}
+
+:root[data-theme="light"],
+:root.light {
+  color-scheme: light;
+  --background: #efeae1;
+  --foreground: #2a2724;
+  --card: #f7f3ec;
+  --card-foreground: #2a2724;
+  --popover: #f7f3ec;
+  --popover-foreground: #2a2724;
+  --primary: #975b34;
+  --primary-foreground: #f7f3ec;
+  --secondary: #ece6db;
+  --secondary-foreground: #2a2724;
+  --muted: #ece6db;
+  --muted-foreground: #6a6258;
+  --accent: #d9c6b6;
+  --accent-foreground: #171512;
+  --destructive: #9c4d40;
+  --destructive-foreground: #f7f3ec;
+  --border: #d3cabb;
+  --input: #817a6f;
+  --ring: #456579;
+  --chart-1: #975b34;
+  --chart-2: #456579;
+  --chart-3: #4e716a;
+  --chart-4: #7e6820;
+  --chart-5: #6a6258;
+  --sidebar: #ece6db;
+  --sidebar-foreground: #2a2724;
+  --sidebar-primary: #975b34;
+  --sidebar-primary-foreground: #f7f3ec;
+  --sidebar-accent: #e2dbcf;
+  --sidebar-accent-foreground: #171512;
+  --sidebar-border: #d3cabb;
+  --sidebar-ring: #456579;
+  --schatten-schwebend: 0 6px 18px #2a272426;
+}
+
+/* Tailwind CSS v4: macht die Variablen als Klassen verfügbar (bg-primary, rounded-md, shadow-md …).
+   Ohne Tailwind ignoriert der Browser diesen Block. */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: 3px;
+  --radius-md: 3px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --shadow-2xs: none;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: var(--schatten-schwebend);
+  --shadow-lg: var(--schatten-schwebend);
+  --shadow-xl: var(--schatten-schwebend);
+  --shadow-2xl: var(--schatten-schwebend);
+  --font-sans: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrainsMono Nerd Font", ui-monospace, Consolas, monospace;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+}

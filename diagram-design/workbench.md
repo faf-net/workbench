@@ -3,7 +3,8 @@ name: Workbench
 slug: workbench
 source-url: https://github.com/faf-net/workbench
 created: 2026-10-18
-updated: 2026-10-18
+updated: 2026-12-03
+plugin-version: 2.6.168
 notes: Workbench, Werte aus tokens/tokens.json
 -->
 # Style Guide
@@ -22,6 +23,9 @@ This profile deliberately departs from SKILL.md in four places. For diagrams ren
 5. **Templates carry the shipped hex values.** `assets/template*.html` hard-code `#2d3142`, `#f5f5f5`, `#f08a59`, Geist and Instrument Serif in `:root`, the font `<link>`, the markers and the background rect. Replace every one with the values below; SKILL.md's "opaque `fill=\"#f5f5f5\"` rect" means `paper` here.
 6. **Label masks match the surface they sit on.** Inside a zone (`ink @ 0.02` over `paper`) a mask in plain `paper` shows as a dark patch. Use the composited zone color: dark `#1e1d1c`, light `#ebe6dd`. Tested 18.10.2026.
 7. **In a claude.ai Artifact the diagram follows the viewer's theme.** Do not hard-code fills: give SVG elements classes whose `fill`/`stroke` read Workbench CSS tokens, dark values on bare `:root`, light values under `prefers-color-scheme: light` (guarded `:root:not([data-theme="dark"])`) and again under `:root[data-theme="light"]`. Markers too. Leave out ports and IP addresses (external output).
+8. **Exploded axonometric and axonometric plan use the Workbench faces.** The table "Faces and lines" in `type-exploded.md` (white face base, `ink`/`paper` overlays, accent at 0.10/0.20/0.32) is replaced by § Axonometric faces below, for both types. Faces are three opaque surface tokens, never an overlay.
+9. **Motion follows § Motion below.** It overrides the clock in `animation.md` and the control styling in `assets/template-motion.html` (accent hover, 3px accent outline). The controller script itself stays verbatim.
+10. **Check the result with `verify-profile.py`** in addition to the plugin's own checks: `python3 ~/.diagram-design/scripts/verify-profile.py <file.html>` (put there by the installer; in the Workbench repository at `diagram-design/scripts/`). It fails on any colour outside the tables of this profile, on Geist, on more than two accent units, on shadows and on emoji.
 
 Do not customize this profile from a website (onboarding). It is maintained by hand from the design system.
 
@@ -157,6 +161,11 @@ Atkinson Hyperlegible Next and JetBrains Mono cover Latin including all German c
 | `radius-md` | `6` | Node boxes (ecke-karte) |
 | `radius-lg` | `6` | Containers (ecke-karte; Workbench has no larger corner) |
 | `grid` | `4` | Every coord, size, and gap is divisible by 4 (hard rule) |
+| `legend-swatch` | `16 × 12`, radius 3 | Legend swatches; their row `y` and the `y` of legend line samples divisible by 4 |
+| `legend-line` | `28` long | Arrow samples in the legend, horizontal, on the same row `y` as the swatches |
+| `tag-chip` | height `12`, width a multiple of 4 | Type tags inside nodes (`DB`, `EXT`), radius 3 |
+
+The plugin leaves legend and tag sizes open (`primitives-core.md` § Legend). Use these values so the whole figure stays on the grid; text baselines are exempt.
 
 No shadows on nodes or cards. Depth comes from the surface levels `paper` → `paper-2` and the `rule` line.
 
@@ -173,6 +182,65 @@ No shadows on nodes or cards. Depth comes from the surface levels `paper` → `p
 | `input` | `muted @ 0.10` | `soft` |
 | `optional` | `ink @ 0.02` | `ink @ 0.20` dashed `4,3` |
 | `security` | `accent @ 0.05` | `accent @ 0.50` dashed `4,4` |
+
+---
+
+## Axonometric faces (exploded, axonometric plan)
+
+Replaces "Faces and lines" in `type-exploded.md`; the axonometric plan uses the same table. Light comes from the top left, so the top face is the lightest and the right face the darkest. Each face is **one opaque surface token**, so nothing behind a part shows through and no overlay arithmetic is needed. The steps between the three tones are the steps between Workbench's own surfaces, the same ones that separate page, card and card header.
+
+| Face | Light | Dark |
+|---|---|---|
+| `face-top` | `#f7f3ec` (panel) | `#2b2827` (panel-2) |
+| `face-left` (lit side) | `#ece6db` (panel-2) | `#232120` (panel) |
+| `face-right` (shade side) | `#e2dbcf` (rille) | `#151413` (rille) |
+| `face-focal-top` | `#ddcdbe` (dezent-bernstein) | `#554132` (band-bernstein) |
+| `face-focal-left` | `#d9c6b6` (marker-bernstein) | `#47372c` (marker-bernstein) |
+| `face-focal-right` | `#d2bba8` (band-bernstein) | `#3e3128` (dezent-bernstein) |
+| `zone-mask` | `#ebe6dd` | `#1e1d1c` |
+
+The focal ramp uses the fixed amber tints of the tokens (20 %, 25 %, 33 %), ordered so that the focal part is lit like every other part. `zone-mask` repeats override 6 so the checker reads it from a table.
+
+| Line | Value (both skins) |
+|---|---|
+| Silhouette | `ink`, 1.2 (`stroke-strong`); the focal part `accent`, 1.2 |
+| Inner edges (top-front rim, front corner) | `ink @ 0.45`, 0.8 |
+| Detail lines on a face | `ink @ 0.45`, 0.6 to 0.8 |
+| Trace lines | `ink @ 0.30`, 0.8, dashed `4,3` |
+| Leaders | `ink @ 0.40`, 0.8, with a 2px dot in `ink` |
+| Flat marks on a plate (roads, paths, floor tints) | `ink @ 0.07`; the floor of a focal room `accent-tint` |
+
+Rules:
+
+- **No shadows** of any kind: no contact shadow, no drop shadow, no blur, no glow, no gradient on a face. Grounding comes from the bottom part or the plate.
+- **Amber only for the part in focus**: its three faces, its silhouette and its label name. Trace lines, leaders, other parts, furniture inside a focal room and the plate stay neutral. One focal part per figure (the second accent unit is reserved for motion, see below).
+- Labels stay horizontal in the label column: name in Atkinson Hyperlegible Next 600 (`ink`), sublabel in JetBrains Mono (`muted`). A part that carries a state shows the state word in its sublabel.
+- Model units stay multiples of 4, as the type reference requires. Projected path points are fractional by nature, and leaders start 6px right of a part as `verify-exploded.py` demands; everything inside `g[data-exploded]` or `g[data-axo-plan]` is therefore off the 4-px grid by design. The grid applies to the flat parts outside (title, legend, notes).
+- A tag on a plan (room, building) sits on `paper` with a `rule` hairline, radius 3; only the focal tag has an `accent` border and name.
+
+## Motion
+
+Overrides the clock in `animation.md` (§ Static-first enhancement contract, item 4) and the control styling in `assets/template-motion.html`. Everything else in `animation.md` holds: static-first source, verbatim controller, budgets, keyboard, live region.
+
+| Token | Value | Why |
+|---|---|---|
+| `--motion-fast` | `160ms` | hover and focus feedback; the plugin's value |
+| `--motion-step` | `400ms` | one house tempo: the same 400 ms as the number transition of the component `wb-zahl`. Inside the plugin's 160 to 600 ms band and short enough that a step reads as a change, not as a show |
+| `--motion-hold` | `800ms` | long enough to read one step label; inside the 400 to 1200 ms band |
+| `--motion-ease` | `cubic-bezier(.2,0,0,1)` | fast start, soft stop, no overshoot: a needle settling on an instrument. No bounce, no spring |
+| `--motion-total` | steps × `800ms`, at most `8000ms` | the plugin's budget |
+
+Rules:
+
+- **Amber only for what moves.** The one element whose movement carries the message wears amber: the flow token and the connector it travels, the path being drawn, or the focal part that lifts. Revealed items enter in their normal, neutral colours. Together with a static focus at most two accent units, in every frame and in the still.
+- **The still carries the full message.** The source frame shows every node, label, connector and outcome; motion only explains order. `?motion=static`, print, export, no JavaScript and `prefers-reduced-motion: reduce` all show this still, and reduced motion also hides and disables the controls.
+- **Language:** visible text, button labels and `aria-label` values are German. The live-region announcements come from the verbatim controller and stay English ("Step 2 of 4: …"); that is a known limit, not a reason to edit the controller.
+- **No pulse, blink or glow** in diagrams. The pulsing status pill of the design system is a screen component, not a diagram element.
+- **Controls** are Workbench buttons: border `rand-bedien`, radius 3, `paper` ground, `ink` text in Atkinson Hyperlegible Next 600; hover changes the border to `ink`; focus is a 2px solid ring in `link` (stahl, the design system's `fokus`) with 2px offset. Never an amber outline: amber belongs to the motion.
+
+| Control token | Light | Dark |
+|---|---|---|
+| `rand-bedien` | `#817a6f` | `#787269` |
 
 ---
 

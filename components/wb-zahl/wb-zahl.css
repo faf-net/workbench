@@ -1,0 +1,12 @@
+/* wb-zahl — Zahl für Dauerbildschirme: tabellarische Ziffern, feste Breite, weicher Übergang.
+   Setzt css/workbench.css voraus. Verhalten in wb-zahl.js. MIT-Lizenz wie das Repository. */
+.wb-zahl { display: inline-flex; align-items: baseline; gap: var(--abstand-1); font: 400 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--fett); }
+.wb-zahl__wert { display: inline-block; inline-size: var(--wb-zahl-breite, 6ch); text-align: end; white-space: nowrap; }
+.wb-zahl__einheit { color: var(--gedaempft); }
+.wb-zahl__trend { display: inline-block; inline-size: 1ch; color: var(--gedaempft); transition: color 400ms cubic-bezier(.2, 0, 0, 1); }
+.wb-zahl--gross { font: 800 34px/40px var(--font-mono); }
+.wb-zahl--gross .wb-zahl__einheit { font: 400 13px/20px var(--font-mono); }
+/* Ob steigend gut ist, sagt data-gut="hoch" oder "tief". Der Pfeil trägt die Richtung, die Farbe nur die Bewertung. */
+.wb-zahl[data-gut="hoch"][data-trend="steigt"] .wb-zahl__trend, .wb-zahl[data-gut="tief"][data-trend="faellt"] .wb-zahl__trend { color: var(--salbei); }
+.wb-zahl[data-gut="hoch"][data-trend="faellt"] .wb-zahl__trend, .wb-zahl[data-gut="tief"][data-trend="steigt"] .wb-zahl__trend { color: var(--rose); }
+@media (prefers-reduced-motion: reduce) { .wb-zahl__trend { transition: none; } }

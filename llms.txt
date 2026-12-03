@@ -17,11 +17,15 @@ Token and class names are German. Values always come from tokens/tokens.json, ne
 - [components/workbench-components.css](https://raw.githubusercontent.com/faf-net/workbench/main/components/workbench-components.css): component classes
 - [components/README.md](https://raw.githubusercontent.com/faf-net/workbench/main/components/README.md): guide for each component (German)
 - [docs/grundlagen.md](https://raw.githubusercontent.com/faf-net/workbench/main/docs/grundlagen.md): the full rules (German)
+- [css/workbench-shadcn.css](https://raw.githubusercontent.com/faf-net/workbench/main/css/workbench-shadcn.css): the tokens as shadcn/ui variables for React apps, generated from the tokens
+- [docs/shadcn.md](https://raw.githubusercontent.com/faf-net/workbench/main/docs/shadcn.md): setup, mapping and rules for shadcn/ui on Radix (German)
+- [components/wb-zahl/README.md](https://raw.githubusercontent.com/faf-net/workbench/main/components/wb-zahl/README.md): number component with a soft transition for permanent screens, no dependency (German; supplement, not part of 1.0)
 
 ## Diagrams
 
 - [diagram-design/README.md](https://raw.githubusercontent.com/faf-net/workbench/main/diagram-design/README.md): setup and lessons (German)
-- [diagram-design/workbench.md](https://raw.githubusercontent.com/faf-net/workbench/main/diagram-design/workbench.md): the profile for the third-party plugin diagram-design
+- [diagram-design/workbench.md](https://raw.githubusercontent.com/faf-net/workbench/main/diagram-design/workbench.md): the profile for the third-party plugin diagram-design, including exploded and floor-plan faces and motion
+- [diagram-design/scripts/verify-profile.py](https://raw.githubusercontent.com/faf-net/workbench/main/diagram-design/scripts/verify-profile.py): checks a diagram or page against the profile (colours, fonts, focus, grid, shadows, status words, emoji)
 
 ## Text graphics
 

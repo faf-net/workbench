@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absichtlich schlechtes Beispiel</title>
+  <!-- Fixture für verify-profile.py: jeder Verstoß ist gewollt. Erwartet: Exit 1. -->
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #1a1918;
+      --ink: #e9e3d8;
+      --accent: #cc9166;
+      --alarm: #ff0000;
+    }
+    body { background: var(--paper); color: var(--ink); font-family: 'Geist', system-ui, sans-serif; }
+    .karte { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); }
+    .label { font: 500 9px "JetBrains Mono", monospace; fill: #a49c90; }
+  </style>
+</head>
+<body>
+  <h1>Sicherungsfluss 🚀</h1>
+  <div class="karte">
+    <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+      <title id="t">Absichtlich schlechtes Beispiel</title>
+      <desc id="d">Drei Fokusknoten, eine fremde Farbe, ein Schatten, ein Status ohne Wort.</desc>
+      <defs>
+        <filter id="schatten"><feDropShadow dx="0" dy="2" stdDeviation="3"/></filter>
+      </defs>
+      <rect x="0" y="0" width="640" height="240" fill="#1a1918"/>
+      <g id="knoten-a"><rect x="40" y="40" width="160" height="64" rx="6" fill="#3e3128" stroke="#cc9166"/><text x="120" y="76" class="label">nas-01</text></g>
+      <g id="knoten-b"><rect x="240" y="40" width="160" height="64" rx="6" fill="#3e3128" stroke="var(--accent)"/><text x="320" y="76" class="label">server-02</text></g>
+      <g id="knoten-c"><rect x="440" y="40" width="160" height="64" rx="6" fill="#3e3128" stroke="#cc9166" filter="url(#schatten)"/><text x="520" y="76" class="label">cloud-01</text></g>
+      <g id="knoten-d"><rect x="41" y="150" width="161" height="62" rx="6" fill="#4c3833" stroke="#c07f73"/><text x="120" y="184" class="label">Sicherung</text></g>
+      <g id="knoten-e"><rect x="240" y="148" width="160" height="64" rx="6" fill="var(--alarm)" stroke="red"/><text x="320" y="184" class="label">Alarm</text></g>
+    </svg>
+  </div>
+</body>
+</html>

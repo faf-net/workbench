@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sicherungsfluss im Heimnetz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #1a1918;
+      --color-ink:     #e9e3d8;
+      --color-fett:    #f5f1eb;
+      --color-muted:   #a49c90;
+      --color-accent:  #cc9166;
+      --font-sans:     "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+      --font-serif:    "Instrument Serif", Georgia, serif;
+      --font-mono:     "JetBrains Mono", "JetBrainsMono Nerd Font", ui-monospace, Consolas, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-fett);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architektur · Sicherung</p>
+    <h1>Sicherungsfluss im Heimnetz</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gut-architektur-title gut-architektur-desc">
+        <title id="gut-architektur-title">Sicherungsfluss im Heimnetz</title>
+        <desc id="gut-architektur-desc">Ein Rechner sichert per restic und ein Datenbankserver nächtlich per pg_dump auf das NAS nas-01, das mit einem Abgleichdienst per Syncthing synchron bleibt und seine Sicherung verschlüsselt per rclone an eine externe Sicherung außer Haus weitergibt.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#a49c90"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#cc9166"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7d97ab"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#1a1918"/>
+
+        <!-- Zone: Heimnetz (vor Pfeilen und Knoten) -->
+        <rect x="32" y="24" width="576" height="376" rx="6"
+              fill="rgba(233,227,216,0.02)" stroke="rgba(233,227,216,0.10)" stroke-width="0.8"/>
+        <rect x="48" y="28" width="148" height="12" rx="3" fill="#1e1d1c"/>
+        <text x="122" y="37" fill="#a49c90" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace"
+              text-anchor="middle" letter-spacing="0.14em">HEIMNETZ · 192.0.2.0/24</text>
+
+        <!-- Pfeile zuerst (hinter den Knoten) -->
+        <!-- Rechner → nas-01 -->
+        <line x1="216" y1="216" x2="344" y2="216" stroke="#a49c90" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- server-02 → nas-01 (unten hinein) -->
+        <path d="M 216,344 H 432 Q 440,344 440,336 V 256"
+              fill="none" stroke="#a49c90" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Abgleich ↔ nas-01 -->
+        <line x1="440" y1="120" x2="440" y2="176" stroke="#a49c90" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+        <!-- nas-01 → Externe Sicherung -->
+        <line x1="536" y1="216" x2="744" y2="216" stroke="#7d97ab" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+
+        <!-- Pfeilbeschriftungen -->
+        <rect x="244" y="196" width="72" height="12" rx="3" fill="#1e1d1c"/>
+        <text x="280" y="205" fill="#a49c90" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RESTIC · SSH</text>
+
+        <rect x="296" y="312" width="56" height="12" rx="3" fill="#1e1d1c"/>
+        <text x="324" y="321" fill="#a49c90" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PG_DUMP</text>
+        <rect x="296" y="324" width="56" height="12" rx="3" fill="#1e1d1c"/>
+        <text x="324" y="333" fill="#a49c90" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NÄCHTLICH</text>
+
+        <rect x="448" y="140" width="56" height="12" rx="3" fill="#1e1d1c"/>
+        <text x="476" y="149" fill="#a49c90" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SYNCTHING</text>
+
+        <rect x="636" y="184" width="80" height="12" rx="3" fill="#1a1918"/>
+        <text x="676" y="193" fill="#7d97ab" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RCLONE</text>
+        <rect x="636" y="196" width="80" height="12" rx="3" fill="#1a1918"/>
+        <text x="676" y="205" fill="#7d97ab" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">VERSCHLÜSSELT</text>
+
+        <!-- Knoten: Rechner (input) -->
+        <g data-node="rechner">
+          <rect x="56" y="184" width="160" height="64" rx="6" fill="#1a1918"/>
+          <rect x="56" y="184" width="160" height="64" rx="6" fill="rgba(164,156,144,0.10)" stroke="#a49c90" stroke-width="1"/>
+          <rect x="64" y="192" width="20" height="12" rx="3" fill="none" stroke="rgba(164,156,144,0.40)" stroke-width="0.8"/>
+          <text x="74" y="201" fill="#a49c90" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PC</text>
+          <text x="136" y="218" fill="#e9e3d8" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Rechner</text>
+          <text x="136" y="234" fill="#a49c90" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">192.0.2.20</text>
+        </g>
+
+        <!-- Knoten: server-02 (store) -->
+        <g data-node="server-02">
+          <rect x="56" y="312" width="160" height="64" rx="6" fill="#1a1918"/>
+          <rect x="56" y="312" width="160" height="64" rx="6" fill="rgba(233,227,216,0.05)" stroke="#a49c90" stroke-width="1"/>
+          <rect x="64" y="320" width="20" height="12" rx="3" fill="none" stroke="rgba(164,156,144,0.50)" stroke-width="0.8"/>
+          <text x="74" y="329" fill="#a49c90" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DB</text>
+          <text x="136" y="346" fill="#e9e3d8" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">server-02</text>
+          <text x="136" y="362" fill="#a49c90" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">192.0.2.11 · PostgreSQL</text>
+        </g>
+
+        <!-- Knoten: Abgleich (backend) -->
+        <g data-node="abgleich">
+          <rect x="360" y="56" width="160" height="64" rx="6" fill="#1a1918"/>
+          <rect x="360" y="56" width="160" height="64" rx="6" fill="#232120" stroke="#e9e3d8" stroke-width="1"/>
+          <rect x="368" y="64" width="28" height="12" rx="3" fill="none" stroke="rgba(233,227,216,0.40)" stroke-width="0.8"/>
+          <text x="382" y="73" fill="#e9e3d8" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SYNC</text>
+          <text x="440" y="90" fill="#e9e3d8" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Abgleich</text>
+          <text x="440" y="106" fill="#a49c90" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">192.0.2.30</text>
+        </g>
+
+        <!-- Knoten: nas-01 (Fokus) -->
+        <g data-node="nas-01">
+          <rect x="344" y="176" width="192" height="80" rx="6" fill="#1a1918"/>
+          <rect x="344" y="176" width="192" height="80" rx="6" fill="#3e3128" stroke="#cc9166" stroke-width="1.2"/>
+          <rect x="352" y="184" width="24" height="12" rx="3" fill="none" stroke="rgba(204,145,102,0.50)" stroke-width="0.8"/>
+          <text x="364" y="193" fill="#cc9166" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NAS</text>
+          <text x="440" y="218" fill="#e9e3d8" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">nas-01</text>
+          <text x="440" y="234" fill="#a49c90" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">192.0.2.10 · Speicher</text>
+        </g>
+
+        <!-- Knoten: Externe Sicherung (external) -->
+        <g data-node="extern">
+          <rect x="744" y="184" width="176" height="64" rx="6" fill="#1a1918"/>
+          <rect x="744" y="184" width="176" height="64" rx="6" fill="rgba(233,227,216,0.03)" stroke="rgba(233,227,216,0.30)" stroke-width="1"/>
+          <rect x="752" y="192" width="24" height="12" rx="3" fill="none" stroke="rgba(233,227,216,0.30)" stroke-width="0.8"/>
+          <text x="764" y="201" fill="#a49c90" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
+          <text x="832" y="218" fill="#e9e3d8" font-size="12" font-weight="600" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Externe Sicherung</text>
+          <text x="832" y="234" fill="#a49c90" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">außer Haus</text>
+        </g>
+
+        <!-- Legende: waagerechter Streifen unten -->
+        <line x1="32" y1="420" x2="928" y2="420" stroke="rgba(233,227,216,0.10)" stroke-width="0.8"/>
+        <text x="32" y="436" fill="#a49c90" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGENDE</text>
+
+        <rect x="32" y="448" width="16" height="12" rx="3" fill="#3e3128" stroke="#cc9166" stroke-width="1"/>
+        <text x="56" y="458" fill="#a49c90" font-size="9" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif">Fokus · Speicher</text>
+
+        <rect x="160" y="448" width="16" height="12" rx="3" fill="rgba(164,156,144,0.10)" stroke="#a49c90" stroke-width="1"/>
+        <text x="184" y="458" fill="#a49c90" font-size="9" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif">Quelle</text>
+
+        <rect x="252" y="448" width="16" height="12" rx="3" fill="rgba(233,227,216,0.05)" stroke="#a49c90" stroke-width="1"/>
+        <text x="276" y="458" fill="#a49c90" font-size="9" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif">Datenbank</text>
+
+        <rect x="360" y="448" width="16" height="12" rx="3" fill="#232120" stroke="#e9e3d8" stroke-width="1"/>
+        <text x="384" y="458" fill="#a49c90" font-size="9" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif">Dienst</text>
+
+        <rect x="448" y="448" width="16" height="12" rx="3" fill="rgba(233,227,216,0.03)" stroke="rgba(233,227,216,0.30)" stroke-width="1"/>
+        <text x="472" y="458" fill="#a49c90" font-size="9" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif">Extern</text>
+
+        <line x1="552" y1="452" x2="580" y2="452" stroke="#a49c90" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="592" y="458" fill="#a49c90" font-size="9" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif">Sicherung im Heimnetz</text>
+
+        <line x1="728" y1="452" x2="756" y2="452" stroke="#7d97ab" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <text x="768" y="458" fill="#a49c90" font-size="9" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif">nach außen</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

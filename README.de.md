@@ -23,6 +23,8 @@ pwsh -File Install-Workbench.ps1   # Windows
 
 Das Diagramm-Profil gehört zum Plugin [diagram-design](https://github.com/cathrynlavery/diagram-design) von Cathryn Lavery, das nicht Teil dieses Repositorys ist.
 
+Für React-Apps legt der Design-Skill das Fundament fest, statt es dem Modell zu überlassen: shadcn/ui auf Radix mit dem Workbench-Theme [`css/workbench-shadcn.css`](css/workbench-shadcn.css). Radix bringt Tastatur, Fokus und ARIA, Workbench die Farben. [`diagram-design/scripts/verify-profile.py`](diagram-design/scripts/verify-profile.py) prüft, ob ein erzeugtes Diagramm oder eine Seite dem Profil wirklich folgt.
+
 ## Die drei Regeln
 
 1. **Der Grund ist warm.** `#1a1918`, nie ein neutrales `#1e1e1e`.
@@ -71,14 +73,21 @@ install.sh · Install-Workbench.ps1    richtet Design-Skill, Textgrafik und Diag
 workbench-design/SKILL.md             das Design als Skill für Claude Code
 tokens/tokens.json                    alle Tokens, dunkel und hell (Quelle)
 css/workbench.css                     CSS-Variablen, generiert aus den Tokens
+css/workbench-shadcn.css              die Tokens als shadcn/ui-Variablen für React, generiert
 components/workbench-components.css   Bausteine: Hinweisband, Textmarker, Statuspille, Knopf,
                                       Eingabefeld, Schalter, Reiter, Meldung, Leerzustand,
                                       Host-Karte, Balken, Messtabelle, Diagramm, Menü
 components/README.md                  Anleitung je Baustein
+components/wb-zahl/                   Zahl mit weichem Übergang für Dauerbildschirme
+                                      (Ergänzung, nicht Teil von 1.0)
 examples/bausteine.html               alle Bausteine zum Ansehen, dunkel und hell
-diagram-design/                       Profil und Installer für das Plugin diagram-design
+examples/shadcn-theme.html            Knopf, Karte, Feld und Meldung aus dem shadcn-Theme, ohne npm
+examples/wb-zahl.html                 Zahlen, die sich ändern, zum Zusehen
+diagram-design/                       Profil, Installer und Profil-Prüfer für das Plugin
+                                      diagram-design
 textgrafik/                           Textgrafik nach Third Bloc: Baustein, Skill, Beispiel
-docs/                                 Grundlagen, Office, Obsidian, Terminal, Claude Code
+docs/                                 Grundlagen, Office, Obsidian, Terminal, Claude Code,
+                                      shadcn/ui
 assets/                               Monogramm „wb“, Lockup mit Wortmarke, Favicon,
                                       App-Symbole 180/192/512 (Regeln in assets/README.md)
 obsidian/                             Obsidian-Theme „Workbench“ (GPL-3.0, siehe unten)
@@ -229,7 +238,7 @@ Mehr dazu: [`docs/claude-code.md`](docs/claude-code.md).
 
 ## Diagramme
 
-Architekturskizzen, Abläufe, Sequenzen, Zeitleisten und rund 40 weitere Diagrammtypen zeichne ich mit dem Claude-Code-Plugin [diagram-design](https://github.com/cathrynlavery/diagram-design) von Cathryn Lavery (MIT). Es schreibt eine eigenständige HTML-Datei mit eingebettetem SVG und nimmt Farben und Schriften aus einem austauschbaren Profil. [`diagram-design/workbench.md`](diagram-design/workbench.md) ist dieses Profil für Workbench. Ich nutze es auf allen Rechnern, auf denen Claude Code läuft.
+Architekturskizzen, Abläufe, Sequenzen, Zeitleisten, Explosionszeichnungen, Grundrisse und rund 45 weitere Diagrammtypen zeichne ich mit dem Claude-Code-Plugin [diagram-design](https://github.com/cathrynlavery/diagram-design) von Cathryn Lavery (MIT). Es schreibt eine eigenständige HTML-Datei mit eingebettetem SVG und nimmt Farben und Schriften aus einem austauschbaren Profil. [`diagram-design/workbench.md`](diagram-design/workbench.md) ist dieses Profil für Workbench. Ich nutze es auf allen Rechnern, auf denen Claude Code läuft.
 
 **Einrichten:**
 
@@ -238,9 +247,13 @@ bash diagram-design/install.sh                          # Linux, macOS, Git Bash
 pwsh -File diagram-design/Install-DiagramDesign.ps1     # Windows
 ```
 
-Die Skripte installieren das Plugin, sichern die mitgelieferte Stilvorlage als `~/.diagram-design/profiles/default.md` und machen `workbench` zum aktiven Profil. Danach in Claude Code `/reload-plugins` eingeben. Nach jedem Update des Plugins das Skript erneut ausführen, weil das Update die mitgelieferte Stilvorlage ersetzt.
+Die Skripte installieren das Plugin, sichern die mitgelieferte Stilvorlage als `~/.diagram-design/profiles/default.md` und machen `workbench` zum aktiven Profil, in jeder Fassung des Plugins im Cache. Den Profil-Prüfer legen sie nach `~/.diagram-design/scripts/`. Danach in Claude Code `/reload-plugins` eingeben. Nach jedem Update des Plugins das Skript erneut ausführen, weil das Update die mitgelieferte Stilvorlage ersetzt.
 
 Das Profil ordnet die Rollen des Plugins Workbench zu: Papier ist `grund`, Tinte `schrift`, der eine Akzent Bernstein, Verweise Stahl, weitere Reihen Stahl · Petrol · Gold. Titel stehen in Instrument Serif, Namen in Atkinson Hyperlegible Next, Beschriftungen in JetBrains Mono. Die Checkliste des Plugins verbietet JetBrains Mono, weil generische Diagramme sie für alles verwenden. Hier setzt sie nur technische Beschriftungen, also genau dort, wo das Plugin ohnehin Monospace will. Dunkel ist das Hauptthema, gedruckt wird hell.
+
+Explosionszeichnungen und Grundrisse schattieren jeden Körper mit den drei Workbench-Flächen, deckend und ohne Schatten; nur das Teil im Fokus ist Bernstein. Bewegung läuft in einem Takt von 400 ms, weich angekommen und ohne Überschwingen. Bernstein trägt nur, was sich bewegt, und das Standbild enthält die ganze Aussage.
+
+**Prüfen:** `python3 diagram-design/scripts/verify-profile.py diagramm.html` scheitert an jeder Farbe außerhalb des Profils, an Geist, an mehr als zwei Fokus-Einheiten in Bernstein, an Rechtecken und Linien neben dem 4-px-Raster, an Schatten, an Statusfarben ohne Wort und an Emoji. `--modus seite` prüft Webseiten gegen die Tokens. Mit Chrome legt er außerdem Bildschirmfotos bei 390 und 1280 px an, hell und dunkel.
 
 Mehr dazu: [`diagram-design/README.md`](diagram-design/README.md).
 

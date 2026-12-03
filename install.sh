@@ -21,6 +21,10 @@ cp "$HIER/css/workbench.css" "$ZIEL/workbench.css"
 cp "$HIER/components/workbench-components.css" "$ZIEL/workbench-components.css"
 cp "$HIER/components/README.md" "$ZIEL/components.md"
 cp "$HIER/docs/grundlagen.md" "$ZIEL/grundlagen.md"
+cp "$HIER/css/workbench-shadcn.css" "$ZIEL/workbench-shadcn.css"
+cp "$HIER/docs/shadcn.md" "$ZIEL/shadcn.md"
+mkdir -p "$ZIEL/wb-zahl"
+cp "$HIER/components/wb-zahl/"wb-zahl.css "$HIER/components/wb-zahl/"wb-zahl.js "$HIER/components/wb-zahl/"README.md "$ZIEL/wb-zahl/"
 cmp -s "$HIER/tokens/tokens.json" "$ZIEL/tokens.json" && echo "workbench-design: skill installed ($ZIEL)"
 
 # 2. Text graphics
