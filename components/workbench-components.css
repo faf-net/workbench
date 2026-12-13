@@ -165,4 +165,43 @@ html, body { margin: 0; background: var(--grund); color: var(--schrift); font: 1
 .wb-textgrafik__leitern { display: grid; grid-template-columns: max-content 1fr; gap: 0 var(--abstand-3); align-items: center; }
 .wb-textgrafik__leitern span { font: 11px/16px var(--font-mono); color: var(--gedaempft); }
 
+/* Terminalfenster (13.12.2026): Kasten als Konsolenfenster wie auf faf.net/lokale-ki. Titelleiste, Prompt, Inhalt, Cursor.
+   Mono nur für Befehle, Nummern, Namen und Blöcke; lange Sätze in Atkinson. Grund dunkel rille, hell grund (Bernstein und Salbei brauchen dort 4,5 : 1). */
+.wb-fenster { --wb-fenster-grund: var(--rille); margin: 0 0 var(--abstand-6); border: 1px solid var(--linie); border-radius: var(--ecke-karte); background: var(--wb-fenster-grund); overflow: hidden; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .wb-fenster { --wb-fenster-grund: var(--grund); } }
+:root[data-theme="light"] .wb-fenster { --wb-fenster-grund: var(--grund); }
+.wb-fenster__leiste { display: flex; align-items: center; gap: 7px; padding: var(--abstand-2) var(--abstand-3); border-bottom: 1px solid var(--linie); background: var(--panel-2); font: 500 11px/1 var(--font-mono); color: var(--gedaempft); }
+.wb-fenster__leiste i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--linie); }
+.wb-fenster__leiste i:first-child { background: var(--bernstein); }
+.wb-fenster__ort { margin-left: var(--abstand-2); letter-spacing: .04em; }
+.wb-fenster__titel { margin-left: auto; letter-spacing: .14em; text-transform: uppercase; }
+.wb-fenster__inhalt { padding: 14px 18px var(--abstand-3); font: 14px/1.75 var(--font-mono); color: var(--schrift); }
+.wb-fenster__befehl { margin: 0; color: var(--gedaempft); }
+.wb-fenster__prompt { color: var(--salbei); font-weight: 700; }
+.wb-fenster__cursor { color: var(--bernstein); animation: wb-fenster-blinken 1.2s steps(1) infinite; }
+@keyframes wb-fenster-blinken { 50% { opacity: 0; } }
+.wb-fenster__felder { display: grid; grid-template-columns: max-content 1fr; gap: 2px 18px; margin: 6px 0; }
+.wb-fenster__felder dt { color: var(--bernstein); }
+.wb-fenster__felder dt::after { content: ":"; }
+.wb-fenster__felder dd { margin: 0; color: var(--fett); }
+.wb-fenster__kommentar { margin: 14px 0 var(--abstand-1); color: var(--gedaempft); }
+.wb-fenster__liste { list-style: none; margin: 0 0 var(--abstand-1); padding: 0; }
+.wb-fenster__liste li { display: grid; grid-template-columns: 3.2ch var(--wb-fenster-name, 17ch) 1fr; gap: 0 14px; align-items: baseline; padding: 3px 0; }
+.wb-fenster__nr { color: var(--salbei); text-decoration: none; }
+.wb-fenster__name { color: var(--bernstein); text-decoration: none; }
+a.wb-fenster__nr:hover, a.wb-fenster__name:hover { color: var(--fett); }
+.wb-fenster__text { font: 400 16px/1.55 var(--font-sans); color: var(--fett); }
+.wb-fenster__block { margin: 6px 0; padding: 0; overflow-x: auto; font: 13px/1.55 var(--font-mono); color: var(--gedaempft); white-space: pre; }
+.wb-fenster__block b { color: var(--bernstein); font-weight: 700; }
+@media (max-width: 640px) {
+  .wb-fenster__inhalt { padding: var(--abstand-3) 14px; font-size: 13px; }
+  .wb-fenster__titel { display: none; }
+  .wb-fenster__felder { grid-template-columns: 1fr; gap: 0; }
+  .wb-fenster__felder dd { margin-bottom: 6px; }
+  .wb-fenster__liste li { grid-template-columns: 3.2ch 1fr; gap: 0 10px; padding: 5px 0; }
+  .wb-fenster__text { grid-column: 2; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .wb-fenster__cursor { animation: none; } }
+@media print { .wb-fenster__cursor { display: none; } }
+
 :focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; }

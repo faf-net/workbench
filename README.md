@@ -78,7 +78,8 @@ css/workbench.css                     CSS custom properties, generated from the 
 css/workbench-shadcn.css              the tokens as shadcn/ui variables for React apps, generated
 components/workbench-components.css   components: banner, text marker, status pill,
                                       host card, bar, measurement table, chart, menu,
-                                      button, input, switch, tabs, toast, empty state
+                                      button, input, switch, tabs, toast, empty state,
+                                      terminal window
 components/README.md                  guide for each component (German)
 components/wb-zahl/                   number with a soft transition for permanent screens
                                       (supplement, not part of 1.0)

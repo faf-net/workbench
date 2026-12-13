@@ -79,9 +79,21 @@ Load both stylesheets, then use the classes. Markup for every component is in `c
 <button class="wb-knopf wb-knopf--haupt">Start backup</button>
 ```
 
-Available: banner `.wb-band`, text marker `.wb-mark`, status pill `.wb-status`, host card `.wb-host`, segmented bar `.wb-balken`, measurement table `.wb-mess` with origin tags `.wb-herkunft`, chart `.wb-diagramm`, button `.wb-knopf`, input `.wb-feld`, switch `.wb-schalter`, tabs `.wb-reiter`, toast `.wb-meldung`, empty state `.wb-leer`, floating element `.wb-schwebend`.
+Available: banner `.wb-band`, text marker `.wb-mark`, status pill `.wb-status`, host card `.wb-host`, segmented bar `.wb-balken`, measurement table `.wb-mess` with origin tags `.wb-herkunft`, chart `.wb-diagramm`, button `.wb-knopf`, input `.wb-feld`, switch `.wb-schalter`, tabs `.wb-reiter`, toast `.wb-meldung`, empty state `.wb-leer`, floating element `.wb-schwebend`, terminal window `.wb-fenster`.
 
 For a page that must work as a single file, copy the custom properties and the classes you use inline instead of linking.
+
+## Terminal windows on a page
+
+A box can take the form of a console window (`.wb-fenster`, markup in `components.md`, section Terminalfenster): a title bar with three dots and a location such as `~/liberbench`, a prompt line such as `$ cat steckbrief.txt` per section, the content, and a blinking amber cursor `▌` in the last line. Use it for fact sheets, goals, step lists, measurements and rules that should look like a tool. Live example: faf.net/lokale-ki.
+
+- **Key and value:** `dl.wb-fenster__felder`, key amber, value `fett`.
+- **Lists:** rows like `[1] klug`: number in sage and name in amber, lower case, both in mono; the explaining sentence next to it in **Atkinson, not mono**. On a phone the sentence moves below, indented to the name.
+- **Groups:** grey comment lines like `# zusätzlich` in `gedaempft` (never `schwach`).
+- **Long sentences are never mono.** Mono is for commands, numbers, names and fixed-width blocks only.
+- **Fixed-width blocks** (bars of `█` and `░`, tables, wiring) go into `pre.wb-fenster__block`; on a phone they keep their width and scroll sideways.
+- **One cursor per window**, and no second blinking cursor in the page header. Prompt and title bar are `aria-hidden`; the window has `role="group"` and an `aria-label`.
+- Ground `rille` in dark, `grund` in light. No shadow or glow on the frame. A window is a summary in console form, never a fake transcript.
 
 ## React apps: shadcn/ui on Radix
 

@@ -16,6 +16,7 @@ Workbench is a personal design system in warm, muted colours with one amber acce
 |---|---|
 | Style a web page, dashboard or HTML report | `workbench-design/SKILL.md` → `css/workbench.css` → `components/workbench-components.css` → `components/README.md` |
 | Build a React app (shadcn/ui on Radix) | `workbench-design/SKILL.md` (section React apps) → `css/workbench-shadcn.css` → `docs/shadcn.md` → `examples/shadcn-theme.html` |
+| A box in the form of a terminal window (title bar, prompt, cursor) | `workbench-design/SKILL.md` (section Terminal windows on a page) → `components/README.md` (section Terminalfenster) → `examples/bausteine.html` |
 | A number that changes on a permanent screen | `components/wb-zahl/README.md` → `components/wb-zahl/wb-zahl.css` → `components/wb-zahl/wb-zahl.js` → `examples/wb-zahl.html` |
 | Need exact colour, type or spacing values | `tokens/tokens.json` (the source; dark and light) |
 | Coloured terminal output | `terminal/bash/wb.sh` or `terminal/powershell/wb.ps1`, rules in `docs/terminal-und-powershell.md` |

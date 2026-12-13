@@ -76,7 +76,8 @@ css/workbench.css                     CSS-Variablen, generiert aus den Tokens
 css/workbench-shadcn.css              die Tokens als shadcn/ui-Variablen für React, generiert
 components/workbench-components.css   Bausteine: Hinweisband, Textmarker, Statuspille, Knopf,
                                       Eingabefeld, Schalter, Reiter, Meldung, Leerzustand,
-                                      Host-Karte, Balken, Messtabelle, Diagramm, Menü
+                                      Host-Karte, Balken, Messtabelle, Diagramm, Menü,
+                                      Terminalfenster
 components/README.md                  Anleitung je Baustein
 components/wb-zahl/                   Zahl mit weichem Übergang für Dauerbildschirme
                                       (Ergänzung, nicht Teil von 1.0)
