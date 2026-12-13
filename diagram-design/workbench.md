@@ -92,6 +92,8 @@ Workbench allows **at most four series including the focal one**: `accent` (bern
 
 Fills sit at `0.18` opacity light, `0.22` dark; strokes use the full color. **Don't backfill these tokens to non-chart types.**
 
+**Both axes are labelled.** Any chart type with axes (bar, line, scatter, quadrant) names what the x axis and the y axis measure, with the unit, both in the same style (`eyebrow`, `muted`). Check this before you show the diagram; a missing y label is the usual slip.
+
 ### Terminal skin (opt-in alternate)
 
 Mapped onto Workbench dark, so a terminal window looks like a real Workbench terminal.
