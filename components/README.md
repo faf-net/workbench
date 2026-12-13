@@ -281,6 +281,62 @@ Wo Mono gesetzt ist, also im Terminal, auf dem Statusdisplay und in der Agent' K
 
 ---
 
+## Terminalfenster
+
+Ein Kasten im Format eines Konsolenfensters: Titelleiste mit drei Punkten und Ort, darin ein Prompt wie `$ cat steckbrief.txt`, der Inhalt und am Ende ein blinkender Cursor in Bernstein. Vorbild sind die Fenster auf [faf.net/lokale-ki](https://faf.net/lokale-ki/) (13.12.2026). Gut für Steckbriefe, Ziele, Abläufe, Messungen und Regeln, die nach Werkzeug aussehen sollen, ohne eine Bildschirmkopie zu sein.
+
+**Was du lieferst:** den Ort für die Titelleiste (`~/liberbench`), je Abschnitt einen Dateinamen für den Prompt, den Inhalt und einen `aria-label` für das ganze Fenster.
+
+```html
+<div class="wb-fenster" role="group" aria-label="Steckbrief">
+  <div class="wb-fenster__leiste" aria-hidden="true"><i></i><i></i><i></i>
+    <span class="wb-fenster__ort">~/liberbench</span><span class="wb-fenster__titel">Prüfkette</span></div>
+  <div class="wb-fenster__inhalt">
+    <p class="wb-fenster__befehl" aria-hidden="true"><span class="wb-fenster__prompt">$</span> cat steckbrief.txt</p>
+    <dl class="wb-fenster__felder">
+      <dt>modell</dt><dd>„Qwen3.8-Flash-Next“, 125 Milliarden Parameter</dd>
+      <dt>system</dt><dd>„UGREEN iDX6011 Pro“ NAS</dd>
+    </dl>
+    <p class="wb-fenster__befehl" aria-hidden="true"><span class="wb-fenster__prompt">$</span> cat ziele.txt</p>
+    <p class="wb-fenster__kommentar"># wie cloud-modelle</p>
+    <ol class="wb-fenster__liste">
+      <li><a class="wb-fenster__nr" href="#klug" aria-label="Ziel 1">[1]</a><a class="wb-fenster__name" href="#klug">klug</a>
+        <span class="wb-fenster__text">Für die gestellten Aufgaben liefert es die gleiche Qualität wie Cloud-Modelle.</span></li>
+    </ol>
+    <p class="wb-fenster__kommentar"># zusätzlich</p>
+    <ol class="wb-fenster__liste" start="2">…</ol>
+    <p class="wb-fenster__befehl" aria-hidden="true"><span class="wb-fenster__prompt">$</span> <span class="wb-fenster__cursor">▌</span></p>
+  </div>
+</div>
+```
+
+**Die Teile**
+
+| Klasse | Inhalt | Schrift und Ton |
+|---|---|---|
+| `__leiste` mit drei `<i>` | Fensterknöpfe, der erste in Bernstein, dazu `__ort` und rechts optional `__titel` | Mono 11 px, `gedaempft`, Fläche `panel-2` |
+| `__befehl` mit `__prompt` | `$ cat datei.txt`, je Abschnitt eine Zeile | Mono, `gedaempft`, `$` in `salbei` fett |
+| `__felder` (`dl`) | Schlüssel und Wert, der Doppelpunkt kommt aus dem CSS | Schlüssel `bernstein`, Wert `fett` |
+| `__kommentar` | Gruppe als `# zusätzlich`, klein geschrieben | Mono, `gedaempft` |
+| `__liste` (`ol`) mit `__nr`, `__name`, `__text` | `[1] klug` und der erklärende Satz daneben | Nummer `salbei`, Name `bernstein` klein geschrieben (beides Mono), Satz in Atkinson 16 px `fett` |
+| `__block` (`pre`) | Blöcke mit fester Breite: Balken aus `█` und `░`, Tabellen, Verdrahtung | Mono 13 px, `gedaempft`, `<b>` in Bernstein |
+| `__cursor` | `▌` in der letzten Prompt-Zeile | `bernstein`, blinkt 1,2 s |
+
+**Regeln**
+
+- **Lange Sätze nie in Mono.** Nummer und Name stehen in JetBrains Mono, der erklärende Satz in Atkinson. Auf dem Handy liest sich ein Satz in Mono schlecht, weil er doppelt so viele Zeilen braucht.
+- **Handy (bis 640 px):** Der Satz rutscht unter Nummer und Name, eingerückt auf die Höhe des Namens; die Felder stehen untereinander, `__titel` fällt weg. `__block` behält seine Breite und wird seitlich gewischt (`overflow-x: auto`), statt umzubrechen.
+- **Breite der Namensspalte:** 17 ch, passend für zwei kurze Wörter. Für längere Namen am Fenster `style="--wb-fenster-name: 24ch"`.
+- **Ein Cursor je Fenster**, nur in der letzten Zeile. Er ist das Bernstein des Fensters; die Namen in Bernstein sind Inhalt wie eine Überschrift. Im Seitenkopf daneben keinen zweiten blinkenden Cursor.
+- **Prompt und Leiste sind Schmuck** (`aria-hidden="true"`), der Screenreader liest nur Inhalt. Das Fenster bekommt `role="group"` und einen `aria-label`.
+- **Kein Mitschnitt vortäuschen.** Ein Fenster ist eine Zusammenfassung im Format einer Konsole. Was gemessen ist, sagt der Text daneben, wie überall.
+- **Grund:** dunkel `rille`, hell `grund`. Auf `rille` erreichen Bernstein und Salbei im hellen Thema nur 3,95 : 1.
+- **Kommentarzeilen in `gedaempft`, nicht in `schwach`:** auf `rille` hätte `schwach` nur 3,4 : 1 und bleibt Linien vorbehalten.
+- **Kein Schatten, kein Schein am Rahmen.** Die Tiefe kommt von `rille` und der Linie. Die drei runden Punkte sind neben der Schalterspur die einzige runde Form.
+- **Bewegung:** Bei `prefers-reduced-motion` steht der Cursor still, im Druck fehlt er.
+
+---
+
 ## Textgrafik
 
 Bilder aus Zeichen statt aus Pixeln, nach dem Vorbild des Spiels *Third Bloc*: jeder Bildpunkt ein kleines Zeichen mit Fuge, wenige Töne je Material, dazwischen ein geordnetes Raster.
