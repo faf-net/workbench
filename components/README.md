@@ -26,6 +26,7 @@ Zwei Regeln für Datenreihen, beide geprüft auf Rot-Grün-Schwäche (ΔE 2000, 
 - **Malve und Petrol nie zusammen** (Deuteranopie ΔE 2,0).
 - Salbei, Gold und Rosé bleiben Statusfarben. Gold als vierte Reihe nur, wenn im selben Bild kein Status vorkommt.
 - Achsen und Raster in `schwach`, Beschriftung in `gedaempft` oder in der Reihenfarbe, Werte in `fett`.
+- **Beide Achsen beschriftet, immer** (13.12.2026): X- und Y-Achse sagen, was sie messen, mit Einheit, und zwar im gleichen Stil (JetBrains Mono, `gedaempft`, gleiche Größe und Schreibweise). Eine Achse ohne Beschriftung ist ein Fehler, auch im Streu- und Quadrantendiagramm. Vor dem Zeigen prüfen.
 - Bei Dauerbildschirmen zählt Verlauf, nicht Zustand: Kurven statt Ampeln.
 - Titel über dem Diagramm in `serif` (`titel`), Anmerkungen im Bild in `anmerkung` kursiv, Achsen- und Reihenbeschriftungen in `mono`.
 - Für Schaubilder ohne Datenreihen (Architektur, Abläufe) gibt es das Plugin diagram-design mit dem Profil `workbench`, Profil und Installer in `diagram-design/`.

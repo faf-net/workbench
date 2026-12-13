@@ -73,6 +73,7 @@ Drei Schriften, jede mit einer Aufgabe:
 
 - Eine Reihe: `diagramm-reihe` (Stahl), der hervorgehobene Wert `diagramm-hervorhebung` (Bernstein).
 - Mehrere Reihen: `diagramm-1` bis `diagramm-4` (Bernstein · Stahl · Petrol · Gold), höchstens vier, Beschriftung direkt an der Reihe statt Legende.
+- Beide Achsen tragen eine Beschriftung mit Einheit, X und Y im gleichen Stil. Vor dem Zeigen prüfen, dass keine fehlt.
 - Dauerbildschirme zeigen Fluss und Verlauf, nicht Zustand. Zustand meldet schon das Handy.
 - Schaubilder (Architektur, Abläufe, Zeitleisten) zeichnet das Claude-Code-Plugin diagram-design mit dem Profil `workbench`: Titel in `serif`, Namen in `sans`, Beschriftungen in `mono`, Bernstein nur für den Fokus. In Artefakten folgen die Diagrammfarben über CSS-Variablen dem Thema.
 

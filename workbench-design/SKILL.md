@@ -111,6 +111,7 @@ Workbench is optics only. For a React interface, do not build components from sc
 
 - One series: `diagramm-reihe` (steel), the one highlighted value in `diagramm-hervorhebung` (amber).
 - Several series: `diagramm-1` to `diagramm-4` (amber · steel · petrol · gold), at most four, labelled directly at the series instead of a legend.
+- **Both axes are labelled, always.** Every chart with axes names what the x axis and the y axis measure, with the unit, in the same style (JetBrains Mono, `gedaempft`, same size and case). A label on only one axis is a defect, also in scatter and quadrant charts.
 - Architecture, flow, sequence and similar diagrams: use the plugin diagram-design with the profile `workbench` (folder `diagram-design/` in the repository).
 - Pictures made of characters: use the skill `textgrafik` (folder `textgrafik/`).
 
@@ -138,4 +139,5 @@ Use the colour helper instead of your own escape codes: `wb.sh` (Bash) or `wb.ps
 3. Every status has a word.
 4. Dark and light both render; text contrast is at least 4.5 : 1.
 5. Numbers say measured or estimated.
-6. Look at the rendered result, not only at the code.
+6. Every chart with axes has a label on the x axis **and** on the y axis, both in the same style and with the unit.
+7. Look at the rendered result, not only at the code.
